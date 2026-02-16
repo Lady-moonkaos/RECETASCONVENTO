@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huerto Ecogótico del Kaos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#0d0d0d;
+color:#e8e8e8;
+font-family:'Playfair Display',serif;
+}
+
+header{
+text-align:center;
+padding:50px 20px;
+background:linear-gradient(black,#1a1a1a);
+}
+
+h1{
+font-family:'Cinzel',serif;
+font-size:2.8em;
+color:#5fa85b;
+letter-spacing:3px;
+}
+
+nav{
+text-align:center;
+background:#111;
+padding:15px;
+}
+
+nav a{
+color:#5fa85b;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#d4af37;
+}
+
+.main-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+padding:50px;
+max-width:1200px;
+margin:auto;
+}
+
+section{
+background:#111;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px #000;
+}
+
+h2{
+font-family:'Cinzel',serif;
+color:#5fa85b;
+margin-bottom:20px;
+}
+
+/* RECETAS */
+.receta{
+background:#0f0f0f;
+padding:15px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.receta img{
+width:100%;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.receta label{
+display:block;
+margin:5px 0;
+cursor:pointer;
+}
+
+/* FRASES */
+#frase{
+font-style:italic;
+margin:15px 0;
+color:#d4af37;
+}
+
+button{
+background:#5fa85b;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+margin-top:10px;
+font-weight:bold;
+}
+
+button:hover{
+background:#d4af37;
+}
+
+/* BLOC */
+textarea{
+width:100%;
+height:100px;
+background:#0d0d0d;
+color:white;
+border:1px solid #5fa85b;
+padding:10px;
+border-radius:10px;
+}
+
+/* TIEMPO */
+.reloj{
+font-size:1.8em;
+color:#d4af37;
+margin-top:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.main-grid{
+grid-template-columns:1fr;
+}
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:black;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌿 Huerto Ecogótico del Kaos 🖤</h1>
+<p style="color:#aaa;">Donde la tierra florece en la oscuridad</p>
+</header>
+
+<nav>
+<a href="#">Inicio</a>
+</nav>
+
+<div class="main-grid">
+
+<!-- RECETAS -->
+<section>
+<h2>🍞 Recetas del Convento</h2>
+
+<div class="receta">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec">
+<strong>Pan Rústico</strong>
+
+<label><input type="checkbox" onchange="guardarChecklist()"> Harina integral</label>
+<label><input type="checkbox" onchange="guardarChecklist()"> Masa madre</label>
+<label><input type="checkbox" onchange="guardarChecklist()"> Agua tibia</label>
+<label><input type="checkbox" onchange="guardarChecklist()"> Hornear 45 min</label>
+</div>
+
+<div class="receta">
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655">
+<strong>Infusión Lunar</strong>
+
+<label><input type="checkbox" onchange="guardarChecklist()"> Lavanda</label>
+<label><input type="checkbox" onchange="guardarChecklist()"> Miel ecológica</label>
+<label><input type="checkbox" onchange="guardarChecklist()"> Agua caliente</label>
+<label><input type="checkbox" onchange="guardarChecklist()"> Reposar 10 min</label>
+</div>
+
+</section>
+
+<!-- FRASES + BLOC -->
+<section>
+
+<h2>📜 Sabiduría del Día</h2>
+<p id="frase"></p>
+<button onclick="nuevaFrase()">Invocar Sabiduría</button>
+
+<hr style="margin:30px 0;border:1px solid #222;">
+
+<h2>📝 Códice Personal</h2>
+<textarea id="nota" placeholder="Escribe tus pensamientos..."></textarea>
+<button onclick="guardarNota()">Guardar</button>
+
+</section>
+
+<!-- TIEMPO -->
+<section>
+<h2>🕰 Tiempo Ritual</h2>
+<div class="reloj" id="reloj"></div>
+<div id="fecha"></div>
+</section>
+
+<!-- NOTICIAS -->
+<section>
+<h2>🌱 Huerta Ecológica</h2>
+
+<article>
+<h3>Siembra de Invierno</h3>
+<p>Las semillas han sido plantadas siguiendo el calendario biodinámico.</p>
+</article>
+
+<article>
+<h3>Compost Activado</h3>
+<p>Nuevo ciclo natural preparado con restos del huerto y hojas del claustro.</p>
+</article>
+
+</section>
+
+</div>
+
+<footer>
+© 2026 Huerto Ecogótico del Kaos
+</footer>
+
+<script>
+
+/* FRASES */
+let frases=[
+"Quien cultiva la tierra, cultiva su sombra.",
+"Toda semilla necesita oscuridad para nacer.",
+"Bajo la luna germinan los secretos.",
+"La paciencia es el agua del espíritu.",
+"El silencio es el incienso del alma."
+];
+
+function nuevaFrase(){
+let r=Math.floor(Math.random()*frases.length);
+document.getElementById("frase").textContent=frases[r];
+}
+nuevaFrase();
+
+/* BLOC */
+function guardarNota(){
+localStorage.setItem("codiceOscuro",
+document.getElementById("nota").value);
+}
+
+window.onload=function(){
+document.getElementById("nota").value=
+localStorage.getItem("codiceOscuro")||"";
+
+let checks=document.querySelectorAll("input[type=checkbox]");
+let guardado=JSON.parse(localStorage.getItem("checklist"))||[];
+checks.forEach((c,i)=>{
+c.checked=guardado[i]||false;
+});
+}
+
+/* CHECKLIST */
+function guardarChecklist(){
+let checks=document.querySelectorAll("input[type=checkbox]");
+let estados=[];
+checks.forEach(c=>estados.push(c.checked));
+localStorage.setItem("checklist",JSON.stringify(estados));
+}
+
+/* RELOJ */
+function actualizarTiempo(){
+let ahora=new Date();
+document.getElementById("reloj").textContent=ahora.toLocaleTimeString();
+document.getElementById("fecha").textContent=ahora.toLocaleDateString();
+}
+setInterval(actualizarTiempo,1000);
+actualizarTiempo();
+
+</script>
+
+</body>
+</html>
